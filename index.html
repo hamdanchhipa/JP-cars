@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>JP Cars — Premium Used Cars in Karachi</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --bg:#f8f6f2;
+  --white:#ffffff;
+  --black:#0f0f0f;
+  --accent:#b8860b;
+  --accent2:#e8a020;
+  --text:#1a1a1a;
+  --muted:#6b6b6b;
+  --border:#e5e0d8;
+  --card:#ffffff;
+  --green:#16a34a;
+  --red:#dc2626;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:'Outfit',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:rgba(248,246,242,0.96);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border);
+  padding:0 5vw;
+  height:68px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--black);cursor:pointer;letter-spacing:0.5px;}
+.logo span{color:var(--accent);}
+.nav-center{display:flex;gap:28px;list-style:none;}
+.nav-center a{font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0.3px;transition:color .2s;cursor:pointer;}
+.nav-center a:hover{color:var(--black);}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.btn-wa-nav{
+  display:flex;align-items:center;gap:7px;
+  background:#25d366;color:#fff;
+  padding:9px 18px;border-radius:50px;
+  font-size:13px;font-weight:600;
+  transition:transform .2s,box-shadow .2s;
+  white-space:nowrap;
+}
+.btn-wa-nav:hover{transform:translateY(-1px);box-shadow:0 4px 16px rgba(37,211,102,.35);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--black);border-radius:2px;transition:.3s;}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:var(--white);border-bottom:1px solid var(--border);padding:20px 5vw;z-index:190;flex-direction:column;gap:16px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:15px;font-weight:500;color:var(--text);cursor:pointer;padding:8px 0;border-bottom:1px solid var(--border);}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:68px 5vw 0;
+  position:relative;
+  overflow:hidden;
+}
+.hero-bg-text{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  font-family:'Playfair Display',serif;
+  font-size:clamp(80px,18vw,220px);
+  font-weight:700;
+  color:rgba(184,134,11,0.04);
+  white-space:nowrap;
+  pointer-events:none;
+  user-select:none;
+  letter-spacing:-4px;
+}
+.hero-inner{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:40px;align-items:center;
+  width:100%;max-width:1200px;margin:0 auto;
+  padding:80px 0 60px;
+}
+.hero-label{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(184,134,11,.1);border:1px solid rgba(184,134,11,.2);
+  padding:5px 14px;border-radius:50px;
+  font-size:11px;font-weight:600;color:var(--accent);
+  letter-spacing:1.5px;text-transform:uppercase;margin-bottom:20px;
+}
+.hero-label::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--accent);animation:blink 1.5s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(38px,5vw,64px);
+  font-weight:700;line-height:1.1;
+  margin-bottom:18px;color:var(--black);
+}
+.hero h1 em{color:var(--accent);font-style:normal;}
+.hero-desc{font-size:16px;color:var(--muted);line-height:1.7;margin-bottom:32px;font-weight:300;max-width:460px;}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-gold{
+  background:var(--accent);color:#fff;
+  padding:14px 28px;border-radius:50px;
+  font-size:14px;font-weight:600;border:none;cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.btn-gold:hover{background:#9a6f09;transform:translateY(-1px);box-shadow:0 6px 20px rgba(184,134,11,.3);}
+.btn-outline{
+  background:transparent;color:var(--black);
+  padding:14px 28px;border-radius:50px;
+  font-size:14px;font-weight:500;
+  border:1.5px solid var(--border);cursor:pointer;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+  white-space:nowrap;
+}
+.btn-outline:hover{border-color:var(--black);}
+.hero-stats{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap;}
+.hstat{border-left:2px solid var(--accent);padding-left:14px;}
+.hstat-n{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--black);}
+.hstat-l{font-size:12px;color:var(--muted);margin-top:2px;font-weight:400;}
+.hero-img-wrap{position:relative;}
+.hero-img-card{
+  background:var(--white);border-radius:20px;
+  overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.1);
+  aspect-ratio:4/3;
+}
+.hero-img-card img{width:100%;height:100%;object-fit:cover;}
+.hero-float-badge{
+  position:absolute;bottom:-16px;left:-16px;
+  background:var(--white);border-radius:14px;
+  padding:14px 18px;box-shadow:0 8px 30px rgba(0,0,0,.12);
+  display:flex;align-items:center;gap:10px;
+}
+.float-icon{width:36px;height:36px;border-radius:10px;background:rgba(184,134,11,.1);display:flex;align-items:center;justify-content:center;font-size:18px;}
+.float-text{font-size:13px;font-weight:600;color:var(--black);}
+.float-sub{font-size:11px;color:var(--muted);}
+
+/* ── SECTION COMMON ── */
+.section{padding:80px 5vw;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.sec-tag{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:10px;}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--black);margin-bottom:12px;line-height:1.15;}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:500px;}
+
+/* ── INVENTORY ── */
+.inventory-section{background:var(--white);}
+.inv-header{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:36px;}
+.filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.ftab{
+  padding:7px 16px;border-radius:50px;
+  border:1.5px solid var(--border);
+  background:transparent;color:var(--muted);
+  font-family:'Outfit',sans-serif;font-size:13px;font-weight:500;
+  cursor:pointer;transition:all .2s;
+}
+.ftab:hover,.ftab.active{background:var(--accent);border-color:var(--accent);color:#fff;}
+
+/* ── CAR CARDS ── */
+.cars-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;}
+.car-card{
+  background:var(--card);border-radius:16px;
+  overflow:hidden;border:1px solid var(--border);
+  transition:transform .25s,box-shadow .25s;cursor:pointer;
+}
+.car-card:hover{transform:translateY(-5px);box-shadow:0 16px 48px rgba(0,0,0,.1);}
+.card-img{position:relative;overflow:hidden;}
+.card-img img{width:100%;height:200px;object-fit:cover;transition:transform .4s;}
+.car-card:hover .card-img img{transform:scale(1.04);}
+.card-img-empty{width:100%;height:200px;background:#f0ede8;display:flex;align-items:center;justify-content:center;font-size:48px;}
+.card-badge{
+  position:absolute;top:12px;left:12px;
+  padding:4px 11px;border-radius:50px;
+  font-size:11px;font-weight:600;letter-spacing:.5px;text-transform:uppercase;
+}
+.badge-avail{background:rgba(22,163,74,.12);color:#16a34a;border:1px solid rgba(22,163,74,.25);}
+.badge-sold{background:rgba(220,38,38,.1);color:#dc2626;border:1px solid rgba(220,38,38,.2);}
+.card-photos{
+  position:absolute;top:12px;right:12px;
+  background:rgba(0,0,0,.55);color:#fff;
+  font-size:11px;font-weight:500;padding:3px 9px;border-radius:50px;
+  display:flex;align-items:center;gap:4px;
+}
+.card-body{padding:18px 20px 20px;}
+.card-year{font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.card-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--black);margin-bottom:3px;}
+.card-variant{font-size:13px;color:var(--muted);margin-bottom:14px;}
+.card-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--border);}
+.card-price{font-size:18px;font-weight:700;color:var(--black);}
+.card-km{font-size:12px;color:var(--muted);margin-top:2px;}
+.card-arrow{width:34px;height:34px;border-radius:50%;background:var(--bg);display:flex;align-items:center;justify-content:center;font-size:16px;transition:background .2s;}
+.car-card:hover .card-arrow{background:var(--accent);color:#fff;}
+
+/* ── LISTING PAGE ── */
+.listing-wrap{padding:88px 5vw 60px;max-width:1200px;margin:0 auto;}
+.back-btn{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--muted);cursor:pointer;margin-bottom:28px;background:none;border:none;font-family:'Outfit',sans-serif;transition:color .2s;}
+.back-btn:hover{color:var(--black);}
+
+/* Gallery */
+.gal-grid{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;gap:10px;margin-bottom:40px;border-radius:16px;overflow:hidden;}
+.gal-main{grid-row:1/3;grid-column:1/2;position:relative;cursor:pointer;overflow:hidden;}
+.gal-main img{width:100%;height:100%;min-height:360px;object-fit:cover;transition:transform .3s;}
+.gal-main:hover img{transform:scale(1.03);}
+.gal-main-status{position:absolute;top:14px;left:14px;}
+.gal-thumb{position:relative;overflow:hidden;cursor:pointer;}
+.gal-thumb img{width:100%;height:180px;object-fit:cover;display:block;transition:opacity .2s;}
+.gal-thumb:hover img{opacity:.85;}
+.gal-more{position:relative;}
+.gal-more::after{content:attr(data-more);position:absolute;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:#fff;}
+
+/* Listing detail */
+.listing-detail{display:grid;grid-template-columns:1fr 360px;gap:40px;align-items:start;}
+.det-title{font-family:'Playfair Display',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--black);line-height:1.1;margin-bottom:6px;}
+.det-variant{font-size:15px;color:var(--muted);margin-bottom:20px;}
+.det-price{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--accent);margin-bottom:20px;}
+.det-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;}
+.det-tag{background:var(--bg);border:1px solid var(--border);padding:7px 14px;border-radius:8px;font-size:13px;color:var(--text);display:flex;align-items:center;gap:6px;}
+.det-desc{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:32px;}
+.specs-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;margin-bottom:16px;color:var(--black);}
+.specs-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;}
+.spec-row{padding:13px 0;border-bottom:1px solid var(--border);}
+.spec-l{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:3px;}
+.spec-v{font-size:14px;font-weight:600;color:var(--black);}
+
+/* Contact card */
+.ccard{background:var(--black);border-radius:16px;padding:28px;position:sticky;top:88px;color:#fff;}
+.ccard-title{font-family:'Playfair Display',serif;font-size:22px;font-weight:700;margin-bottom:6px;}
+.ccard-sub{font-size:13px;color:rgba(255,255,255,.5);margin-bottom:24px;}
+.cta-whatsapp{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:14px;border-radius:10px;
+  background:#25d366;color:#fff;font-size:15px;font-weight:600;
+  border:none;font-family:'Outfit',sans-serif;cursor:pointer;
+  text-decoration:none;transition:background .2s;margin-bottom:10px;
+}
+.cta-whatsapp:hover{background:#1ebe5d;}
+.cta-phone{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;padding:14px;border-radius:10px;
+  background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:600;
+  border:1px solid rgba(255,255,255,.12);font-family:'Outfit',sans-serif;
+  cursor:pointer;text-decoration:none;transition:all .2s;
+}
+.cta-phone:hover{background:rgba(255,255,255,.15);}
+.ccard-divider{height:1px;background:rgba(255,255,255,.1);margin:20px 0;}
+.ccard-info{font-size:13px;color:rgba(255,255,255,.5);line-height:1.9;}
+.ccard-info strong{color:rgba(255,255,255,.85);font-weight:500;}
+
+/* ── WHY US ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;margin-top:48px;}
+.why-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:28px 24px;transition:box-shadow .2s,transform .2s;}
+.why-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(0,0,0,.07);}
+.why-icon{width:44px;height:44px;border-radius:12px;background:rgba(184,134,11,.1);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:16px;}
+.why-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;margin-bottom:8px;color:var(--black);}
+.why-text{font-size:14px;color:var(--muted);line-height:1.65;}
+
+/* ── REVIEWS ── */
+.reviews-section{background:var(--black);}
+.reviews-section .sec-tag{color:var(--accent2);}
+.reviews-section .sec-title{color:#fff;}
+.reviews-section .sec-sub{color:rgba(255,255,255,.5);}
+.rating-row{display:flex;align-items:center;gap:16px;margin:28px 0 40px;}
+.rating-big{font-family:'Playfair Display',serif;font-size:72px;font-weight:700;color:#fff;line-height:1;}
+.rating-stars{color:#f59e0b;font-size:20px;margin-bottom:4px;}
+.rating-count{font-size:13px;color:rgba(255,255,255,.4);}
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;}
+.rev-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:24px;}
+.rev-stars{color:#f59e0b;font-size:13px;margin-bottom:12px;}
+.rev-text{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;margin-bottom:18px;font-style:italic;}
+.rev-name{font-size:13px;font-weight:600;color:#fff;}
+.rev-date{font-size:11px;color:rgba(255,255,255,.3);margin-top:2px;}
+
+/* ── CONTACT ── */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:48px;}
+.cinfo-item{display:flex;gap:14px;margin-bottom:28px;align-items:flex-start;}
+.cinfo-icon{width:42px;height:42px;border-radius:10px;background:rgba(184,134,11,.1);border:1px solid rgba(184,134,11,.15);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;}
+.cinfo-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;}
+.cinfo-val{font-size:14px;font-weight:500;color:var(--text);line-height:1.5;}
+.cinfo-val a{color:var(--text);}
+.cinfo-val a:hover{color:var(--accent);}
+.map-embed{background:var(--border);border-radius:14px;height:280px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:var(--muted);font-size:14px;overflow:hidden;}
+.map-embed iframe{width:100%;height:100%;border:none;border-radius:14px;}
+
+/* ── FOOTER ── */
+footer{background:#0a0a0a;padding:32px 5vw;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid #1a1a1a;}
+.foot-logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#fff;}
+.foot-logo span{color:var(--accent);}
+.foot-text{font-size:12px;color:rgba(255,255,255,.3);}
+
+/* ── LIGHTBOX ── */
+.lb{display:none;position:fixed;inset:0;background:rgba(0,0,0,.97);z-index:500;align-items:center;justify-content:center;flex-direction:column;}
+.lb.open{display:flex;}
+.lb img{max-width:92vw;max-height:76vh;object-fit:contain;border-radius:10px;}
+.lb-x{position:absolute;top:18px;right:22px;font-size:28px;color:#fff;cursor:pointer;background:none;border:none;line-height:1;opacity:.7;transition:opacity .2s;}
+.lb-x:hover{opacity:1;}
+.lb-nav{display:flex;align-items:center;gap:20px;margin-top:18px;}
+.lb-arr{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);color:#fff;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.lb-arr:hover{background:rgba(255,255,255,.2);}
+.lb-ct{font-size:13px;color:rgba(255,255,255,.5);}
+.lb-dots{display:flex;gap:5px;margin-top:12px;flex-wrap:wrap;justify-content:center;max-width:280px;}
+.lb-dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.25);cursor:pointer;transition:background .2s;}
+.lb-dot.active{background:#fff;}
+
+/* ── WA FLOAT ── */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:300;width:54px;height:54px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(37,211,102,.4);transition:transform .2s;font-size:24px;text-decoration:none;}
+.wa-float:hover{transform:scale(1.08);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center;}
+  .hero-desc{margin:0 auto 32px;}
+  .hero-btns{justify-content:center;}
+  .hero-stats{justify-content:center;}
+  .hero-img-wrap{max-width:500px;margin:0 auto;}
+  .listing-detail{grid-template-columns:1fr;}
+  .ccard{position:static;}
+  .contact-grid{grid-template-columns:1fr;}
+  .gal-grid{grid-template-columns:1fr;}
+  .gal-main{grid-row:auto;grid-column:auto;}
+  .gal-main img{min-height:260px;}
+  .gal-thumb img{height:120px;}
+}
+@media(max-width:768px){
+  nav{padding:0 4vw;}
+  .nav-center{display:none;}
+  .btn-wa-nav{display:none;}
+  .hamburger{display:flex;}
+  .hero{padding:68px 4vw 0;}
+  .hero h1{font-size:32px;}
+  .hero-desc{font-size:15px;}
+  .hero-btns{flex-direction:column;align-items:center;}
+  .btn-gold,.btn-outline{width:100%;max-width:300px;justify-content:center;}
+  .section{padding:60px 4vw;}
+  .inv-header{flex-direction:column;align-items:flex-start;}
+  .cars-grid{grid-template-columns:1fr;}
+  .listing-wrap{padding:88px 4vw 40px;}
+  .specs-grid{grid-template-columns:1fr;}
+  .why-grid{grid-template-columns:1fr 1fr;}
+  .rev-grid{grid-template-columns:1fr;}
+  footer{padding:24px 4vw;flex-direction:column;text-align:center;}
+  .rating-big{font-size:56px;}
+}
+@media(max-width:480px){
+  .hero h1{font-size:28px;}
+  .hero-stats{gap:16px;}
+  .hstat-n{font-size:22px;}
+  .why-grid{grid-template-columns:1fr;}
+  .det-price{font-size:28px;}
+  .det-title{font-size:26px;}
+  .gal-grid{gap:6px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="showPage('home')">JP <span>Cars</span></div>
+  <ul class="nav-center">
+    <li><a onclick="goHome('inventory')">Inventory</a></li>
+    <li><a onclick="goHome('why')">Why Us</a></li>
+    <li><a onclick="goHome('reviews')">Reviews</a></li>
+    <li><a onclick="goHome('contact')">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://wa.me/923202052099" class="btn-wa-nav" target="_blank">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      WhatsApp
+    </a>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a onclick="goHome('inventory');toggleMenu()">Inventory</a>
+  <a onclick="goHome('why');toggleMenu()">Why Us</a>
+  <a onclick="goHome('reviews');toggleMenu()">Reviews</a>
+  <a onclick="goHome('contact');toggleMenu()">Contact</a>
+  <a href="https://wa.me/923202052099" target="_blank" style="color:var(--green);border:none;">💬 WhatsApp Us</a>
+</div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active" style="display:block;">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg-text">JP CARS</div>
+    <div class="hero-inner">
+      <div class="hero-left">
+        <div class="hero-label">Karachi's Trusted Dealer</div>
+        <h1>Find Your Perfect <em>Car</em> in Karachi</h1>
+        <p class="hero-desc">Browse our verified inventory of sedans, SUVs, hatchbacks and luxury cars. Transparent pricing, complete paperwork, no surprises.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="goHome('inventory')">Browse Inventory →</button>
+          <a href="https://wa.me/923202052099" class="btn-outline" target="_blank">💬 WhatsApp Us</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><div class="hstat-n">200+</div><div class="hstat-l">Cars Sold</div></div>
+          <div class="hstat"><div class="hstat-n">4.1★</div><div class="hstat-l">Google Rating</div></div>
+          <div class="hstat"><div class="hstat-n">10+</div><div class="hstat-l">Years Experience</div></div>
+        </div>
+      </div>
+      <div class="hero-img-wrap">
+        <div class="hero-img-card">
+          <img src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=800&q=85" alt="JP Cars Karachi"/>
+        </div>
+        <div class="hero-float-badge">
+          <div class="float-icon">✅</div>
+          <div>
+            <div class="float-text">All Cars Verified</div>
+            <div class="float-sub">Full inspection before listing</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INVENTORY -->
+  <section class="section inventory-section" id="inventory">
+    <div class="section-inner">
+      <div class="inv-header">
+        <div>
+          <div class="sec-tag">Our Inventory</div>
+          <div class="sec-title">Available Cars</div>
+          <div class="sec-sub">Updated daily. Click any listing for full details and photos.</div>
+          <div class="filter-row">
+            <button class="ftab active" onclick="filterCars('all',this)">All</button>
+            <button class="ftab" onclick="filterCars('available',this)">Available</button>
+            <button class="ftab" onclick="filterCars('sold',this)">Sold</button>
+            <button class="ftab" onclick="filterCars('sedan',this)">Sedan</button>
+            <button class="ftab" onclick="filterCars('suv',this)">SUV</button>
+            <button class="ftab" onclick="filterCars('hatchback',this)">Hatchback</button>
+          </div>
+        </div>
+      </div>
+      <div class="cars-grid" id="carsGrid">
+        <div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);">Loading...</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="section" id="why" style="background:var(--bg);">
+    <div class="section-inner">
+      <div class="sec-tag">Why Choose Us</div>
+      <div class="sec-title">Karachi's Most Trusted Car Dealer</div>
+      <div class="sec-sub">Over a decade of honest dealing in Karachi's car market.</div>
+      <div class="why-grid">
+        <div class="why-card"><div class="why-icon">🔍</div><div class="why-title">Verified Inventory</div><div class="why-text">Every car goes through a thorough inspection before listing. No hidden damage, no odometer fraud.</div></div>
+        <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Transparent Pricing</div><div class="why-text">What you see is what you pay. No last-minute surprises or hidden charges whatsoever.</div></div>
+        <div class="why-card"><div class="why-icon">📋</div><div class="why-title">Complete Paperwork</div><div class="why-text">We handle all transfer documentation. Clean ownership history on every vehicle we sell.</div></div>
+        <div class="why-card"><div class="why-icon">🤝</div><div class="why-title">After-Sale Support</div><div class="why-text">Our relationship doesn't end at the sale. Call us anytime with questions after purchase.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section reviews-section" id="reviews">
+    <div class="section-inner">
+      <div class="sec-tag">Customer Reviews</div>
+      <div class="sec-title">What People Say</div>
+      <div class="rating-row">
+        <div class="rating-big">4.1</div>
+        <div>
+          <div class="rating-stars">★★★★☆</div>
+          <div class="rating-count">Based on 28 Google reviews</div>
+        </div>
+      </div>
+      <div class="rev-grid">
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Excellent experience. Got a great deal on my Corolla and the paperwork was handled very smoothly. Highly recommend JP Cars."</div><div class="rev-name">Ahmed R.</div><div class="rev-date">3 months ago</div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★★</div><div class="rev-text">"Very honest dealer. Told me everything about the car upfront. No pressure, no drama. Will definitely come back."</div><div class="rev-name">Sana K.</div><div class="rev-date">5 months ago</div></div>
+        <div class="rev-card"><div class="rev-stars">★★★★☆</div><div class="rev-text">"Good selection at fair prices. Staff was helpful and patient. Transfer took a bit long but overall very satisfied."</div><div class="rev-name">Bilal M.</div><div class="rev-date">2 months ago</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact" style="background:var(--white);">
+    <div class="section-inner">
+      <div class="sec-tag">Visit Us</div>
+      <div class="sec-title">Come to the Showroom</div>
+      <div class="sec-sub">Drop in anytime or WhatsApp first — we'll have your shortlisted cars ready.</div>
+      <div class="contact-grid">
+        <div>
+          <div class="cinfo-item"><div class="cinfo-icon">📍</div><div><div class="cinfo-label">Address</div><div class="cinfo-val">Plot No. 151-E, Khalid Bin Walid Rd,<br/>Block 2 PECHS, Karachi</div></div></div>
+          <div class="cinfo-item"><div class="cinfo-icon">📞</div><div><div class="cinfo-label">Phone</div><div class="cinfo-val"><a href="tel:+923202052099">0320 2052099</a></div></div></div>
+          <div class="cinfo-item"><div class="cinfo-icon">🕐</div><div><div class="cinfo-label">Hours</div><div class="cinfo-val">Mon – Sat: 10:00 AM – 8:30 PM<br/>Sunday: 11:00 AM – 6:00 PM</div></div></div>
+          <a href="https://wa.me/923202052099" class="btn-gold" target="_blank" style="margin-top:8px;display:inline-flex;">💬 WhatsApp Now</a>
+        </div>
+        <div>
+          <div class="map-embed">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.8!2d67.0610!3d24.8607!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDUxJzM4LjUiTiA2N8KwMDMnMzkuNiJF!5e0!3m2!1sen!2spk!4v1234567890" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-logo">JP <span>Cars</span></div>
+    <div class="foot-text">© 2025 JP Cars Karachi. All rights reserved.</div>
+    <div class="foot-text">PECHS Block 2, Karachi</div>
+  </footer>
+</div>
+
+<!-- LISTING PAGE -->
+<div id="page-listing" class="page" style="display:none;">
+  <div class="listing-wrap">
+    <button class="back-btn" onclick="showPage('home')">← Back to all cars</button>
+    <div id="listingContent"></div>
+  </div>
+  <footer>
+    <div class="foot-logo">JP <span>Cars</span></div>
+    <div class="foot-text">© 2025 JP Cars Karachi. All rights reserved.</div>
+    <div class="foot-text">PECHS Block 2, Karachi</div>
+  </footer>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="lb-x" onclick="closeLb()">✕</button>
+  <img id="lbImg" src="" alt=""/>
+  <div class="lb-nav">
+    <button class="lb-arr" onclick="moveLb(-1)">‹</button>
+    <span class="lb-ct" id="lbCt"></span>
+    <button class="lb-arr" onclick="moveLb(1)">›</button>
+  </div>
+  <div class="lb-dots" id="lbDots"></div>
+</div>
+
+<a href="https://wa.me/923202052099" class="wa-float" target="_blank">💬</a>
+
+<script>
+const PHONE='923202052099';
+const SUPABASE_URL='https://gchvxytvylrbwcicuigg.supabase.co';
+const SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdjaHZ4eXR2eWxyYndjaWN1aWdnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzUxNDI4ODIsImV4cCI6MjA5MDcxODg4Mn0.1DososKyyuC6vgoRQ36Xpv7HIJ7TuaWh3gE8thfdC4w';
+
+const DEMO=[
+  {id:'d1',status:'available',make:'Toyota',model:'Corolla',variant:'Altis 1.6 X CVT',year:2022,price:'58 Lac',km:'28,000 km',color:'Pearl White',transmission:'Automatic',engine:'1600cc',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Well-maintained first-owner Corolla in excellent condition. Full service history available. Original paint, no accidents, no flood history.',images:['https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?w=900&q=85','https://images.unsplash.com/photo-1623869675781-80aa31012a5a?w=900&q=85','https://images.unsplash.com/photo-1590362891991-f776e747a588?w=900&q=85','https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?w=900&q=85','https://images.unsplash.com/photo-1502877338535-766e1452684a?w=900&q=85','https://images.unsplash.com/photo-1580273916550-e323be2ae537?w=900&q=85']},
+  {id:'d2',status:'available',make:'Honda',model:'Civic',variant:'Oriel 1.8 i-VTEC CVT',year:2021,price:'68 Lac',km:'35,000 km',color:'Meteoroid Gray',transmission:'Automatic',engine:'1800cc',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Sporty and well-maintained Civic in Meteoroid Gray. Regularly serviced at Honda dealership. All original parts, no modifications.',images:['https://images.unsplash.com/photo-1605559424843-9073c6223f15?w=900&q=85','https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?w=900&q=85','https://images.unsplash.com/photo-1542362567-b07e54358753?w=900&q=85','https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?w=900&q=85','https://images.unsplash.com/photo-1471444928139-48c5bf5173f8?w=900&q=85','https://images.unsplash.com/photo-1502161254066-6c74afbf07aa?w=900&q=85']},
+  {id:'d3',status:'available',make:'Toyota',model:'Fortuner',variant:'Sigma 4 2.7 AT 4x4',year:2022,price:'145 Lac',km:'33,000 km',color:'Attitude Black',transmission:'Automatic',engine:'2700cc',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Imposing Fortuner in Attitude Black. Full options — sunroof, leather seats, 18" alloys. Perfect condition, no scratches.',images:['https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85','https://images.unsplash.com/photo-1506015391300-4802dc74de3b?w=900&q=85','https://images.unsplash.com/photo-1552519507-da3b142c6e3d?w=900&q=85','https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?w=900&q=85','https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=900&q=85','https://images.unsplash.com/photo-1469285994282-454ceb49e63c?w=900&q=85']},
+  {id:'d4',status:'available',make:'Suzuki',model:'Swift',variant:'GLX CVT',year:2023,price:'38 Lac',km:'12,000 km',color:'Burning Red',transmission:'Automatic',engine:'1200cc',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Nearly new Swift with very low mileage. Still under manufacturer warranty. Perfect for city driving, extremely fuel efficient.',images:['https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?w=900&q=85','https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=900&q=85','https://images.unsplash.com/photo-1493238792000-8113da705763?w=900&q=85','https://images.unsplash.com/photo-1518987048-93e29699e79a?w=900&q=85','https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?w=900&q=85','https://images.unsplash.com/photo-1565043666747-69f6646db940?w=900&q=85']},
+  {id:'d5',status:'available',make:'KIA',model:'Sportage',variant:'Alpha AWD AT',year:2023,price:'98 Lac',km:'8,000 km',color:'Snow White Pearl',transmission:'Automatic',engine:'1600cc Turbo',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Brand new condition KIA Sportage Alpha. Panoramic sunroof, AWD, wireless charging, 10.25" touchscreen. Fully loaded.',images:['https://images.unsplash.com/photo-1609521263047-f8f205293f24?w=900&q=85','https://images.unsplash.com/photo-1614027164847-1b28cfe1df60?w=900&q=85','https://images.unsplash.com/photo-1568844293986-ca047a4e693b?w=900&q=85','https://images.unsplash.com/photo-1526726538690-5cbf956ae2fd?w=900&q=85','https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=85','https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?w=900&q=85']},
+  {id:'d6',status:'available',make:'BMW',model:'3 Series',variant:'330i M Sport',year:2021,price:'185 Lac',km:'29,000 km',color:'Alpine White',transmission:'Automatic',engine:'2000cc Turbo',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Luxury German performance in pristine condition. M Sport package, full leather interior, heads-up display. Maintained at BMW dealership.',images:['https://images.unsplash.com/photo-1555215695-3004980ad54e?w=900&q=85','https://images.unsplash.com/photo-1617531653332-bd46c16f7d54?w=900&q=85','https://images.unsplash.com/photo-1616422285623-13ff0162193c?w=900&q=85','https://images.unsplash.com/photo-1607853202273-797f1c22a38e?w=900&q=85','https://images.unsplash.com/photo-1603584173870-7f23fdae1b7a?w=900&q=85','https://images.unsplash.com/photo-1590402494756-9a98cb7e2f01?w=900&q=85']},
+  {id:'d7',status:'sold',make:'Honda',model:'BR-V',variant:'i-VTEC S CVT',year:2021,price:'52 Lac',km:'41,000 km',color:'Lunar Silver',transmission:'Automatic',engine:'1500cc',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'This car has been sold. Contact us on WhatsApp — we can find you a similar BR-V from our network.',images:['https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?w=900&q=85','https://images.unsplash.com/photo-1548705085-101177834f47?w=900&q=85','https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?w=900&q=85','https://images.unsplash.com/photo-1511919884226-fd3cad34687c?w=900&q=85','https://images.unsplash.com/photo-1543796076-c8d56f2a5196?w=900&q=85','https://images.unsplash.com/photo-1467533003447-e295ff1b0435?w=900&q=85']},
+  {id:'d8',status:'available',make:'Suzuki',model:'Alto',variant:'VXR AGS',year:2023,price:'26 Lac',km:'9,000 km',color:'Silky Silver',transmission:'Auto Gear Shift',engine:'1000cc',fuel:'Petrol',city:'Karachi',owners:'1st Owner',description:'Nearly new Alto VXR with AGS. Very low mileage, perfect city car. Fuel efficient and easy to drive. No accidents.',images:['https://images.unsplash.com/photo-1561134643-668f9057cce4?w=900&q=85','https://images.unsplash.com/photo-1534093607318-f025413f49cb?w=900&q=85','https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=85','https://images.unsplash.com/photo-1484665754804-74b091211472?w=900&q=85','https://images.unsplash.com/photo-1509440159596-0249088772ff?w=900&q=85','https://images.unsplash.com/photo-1464219551459-ac14ae01fbe0?w=900&q=85']}
+];
+
+function parseImgs(raw){if(!raw)return[];if(Array.isArray(raw))return raw.filter(Boolean);try{const p=JSON.parse(raw);return Array.isArray(p)?p.filter(Boolean):[]}catch(e){return[];}}
+function guessType(make,model){const s=(make+' '+model).toLowerCase();if(['fortuner','prado','sportage','tucson','brv','br-v','mux','pajero','crv','cr-v','rav4','hrv','rush','rover'].some(x=>s.includes(x)))return'suv';if(['alto','cultus','swift','wagon r','mira','mehran','picanto','vitz'].some(x=>s.includes(x)))return'hatchback';return'sedan';}
+function norm(c){return{...c,name:c.name||(c.make+' '+c.model),images:parseImgs(c.images),type:c.type||guessType(c.make||'',c.model||'')};}
+
+let allCars=DEMO.map(norm);
+let curFilter='all';
+let curCar=null;
+let lbIdx=0;
+
+function renderCards(){
+  const list=curFilter==='all'?allCars:allCars.filter(c=>(curFilter==='available'||curFilter==='sold')?c.status===curFilter:c.type===curFilter);
+  const g=document.getElementById('carsGrid');
+  if(!list.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:60px;color:var(--muted);">No cars in this category.</div>';return;}
+  g.innerHTML=list.map(c=>`
+    <div class="car-card" onclick="openListing('${c.id}')">
+      <div class="card-img">
+        ${c.images[0]?`<img src="${c.images[0]}" alt="${c.name}" loading="lazy"/>`:`<div class="card-img-empty">🚗</div>`}
+        <span class="card-badge ${c.status==='available'?'badge-avail':'badge-sold'}">${c.status==='available'?'Available':'Sold'}</span>
+        ${c.images.length?`<div class="card-photos">📷 ${c.images.length}</div>`:''}
+      </div>
+      <div class="card-body">
+        <div class="card-year">${c.year}</div>
+        <div class="card-name">${c.name}</div>
+        <div class="card-variant">${c.variant||''}</div>
+        <div class="card-bottom">
+          <div>
+            <div class="card-price">PKR ${c.price}</div>
+            <div class="card-km">${c.km||''}</div>
+          </div>
+          <div class="card-arrow">→</div>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterCars(type,btn){
+  curFilter=type;
+  document.querySelectorAll('.ftab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderCards();
+}
+
+function openListing(id){
+  curCar=allCars.find(c=>String(c.id)===String(id));
+  if(!curCar)return;
+  const c=curCar;
+  const imgs=c.images||[];
+  const wa=encodeURIComponent(`Hi, I'm interested in the ${c.year} ${c.name} (${c.variant||''}). Is it still available?`);
+
+  const thumbs=imgs.slice(1,5).map((img,i)=>{
+    const isLast=i===3&&imgs.length>5;
+    return `<div class="gal-thumb${isLast?' gal-more':''}" ${isLast?`data-more="+${imgs.length-5} more"`:''}  onclick="openLb(${i+1})">
+      <img src="${img}" alt="${c.name}" loading="lazy"/>
+    </div>`;
+  }).join('');
+
+  document.getElementById('listingContent').innerHTML=`
+    <div class="gal-grid">
+      <div class="gal-main" onclick="openLb(0)">
+        ${imgs[0]?`<img src="${imgs[0]}" alt="${c.name}"/>`:`<div style="height:360px;background:#f0ede8;display:flex;align-items:center;justify-content:center;font-size:64px;">🚗</div>`}
+        <div class="gal-main-status"><span class="card-badge ${c.status==='available'?'badge-avail':'badge-sold'}">${c.status==='available'?'Available':'Sold'}</span></div>
+      </div>
+      ${thumbs}
+    </div>
+    <div class="listing-detail">
+      <div>
+        <div class="det-title">${c.year} ${c.name}</div>
+        <div class="det-variant">${c.variant||''}</div>
+        <div class="det-price">PKR ${c.price}</div>
+        <div class="det-tags">
+          ${c.km?`<span class="det-tag">🛣️ ${c.km}</span>`:''}
+          ${c.transmission?`<span class="det-tag">⚙️ ${c.transmission}</span>`:''}
+          ${c.fuel?`<span class="det-tag">⛽ ${c.fuel}</span>`:''}
+          ${c.color?`<span class="det-tag">🎨 ${c.color}</span>`:''}
+        </div>
+        <p class="det-desc">${c.description||''}</p>
+        <div class="specs-title">Specifications</div>
+        <div class="specs-grid">
+          <div class="spec-row"><div class="spec-l">Year</div><div class="spec-v">${c.year||'—'}</div></div>
+          <div class="spec-row"><div class="spec-l">Engine</div><div class="spec-v">${c.engine||'—'}</div></div>
+          <div class="spec-row"><div class="spec-l">Transmission</div><div class="spec-v">${c.transmission||'—'}</div></div>
+          <div class="spec-row"><div class="spec-l">Fuel</div><div class="spec-v">${c.fuel||'—'}</div></div>
+          <div class="spec-row"><div class="spec-l">Mileage</div><div class="spec-v">${c.km||'—'}</div></div>
+          <div class="spec-row"><div class="spec-l">Color</div><div class="spec-v">${c.color||'—'}</div></div>
+          <div class="spec-row"><div class="spec-l">City</div><div class="spec-v">${c.city||'Karachi'}</div></div>
+          <div class="spec-row"><div class="spec-l">Ownership</div><div class="spec-v">${c.owners||'—'}</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="ccard">
+          <div class="ccard-title">Interested?</div>
+          <div class="ccard-sub">Contact us to book a test drive or ask questions.</div>
+          <a href="https://wa.me/${PHONE}?text=${wa}" class="cta-whatsapp" target="_blank">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            WhatsApp Us
+          </a>
+          <a href="tel:+923202052099" class="cta-phone">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8a19.79 19.79 0 01-3.07-8.67A2 2 0 012 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.29 6.29l1.28-1.28a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+            Call: 0320 2052099
+          </a>
+          <div class="ccard-divider"></div>
+          <div class="ccard-info">
+            <strong>JP Cars</strong><br/>
+            Plot 151-E, Khalid Bin Walid Rd<br/>
+            PECHS Block 2, Karachi<br/><br/>
+            <strong>Hours:</strong> Mon–Sat 10am–8:30pm<br/>
+            Sunday: 11am–6pm
+          </div>
+        </div>
+      </div>
+    </div>`;
+  showPage('listing');
+}
+
+function showPage(p){
+  document.querySelectorAll('.page').forEach(el=>el.style.display='none');
+  document.getElementById('page-'+p).style.display='block';
+  window.scrollTo(0,0);
+}
+function goHome(s){
+  showPage('home');
+  setTimeout(()=>{const el=document.getElementById(s);if(el)el.scrollIntoView({behavior:'smooth'});},80);
+}
+function toggleMenu(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Lightbox
+function openLb(i){
+  if(!curCar||!curCar.images.length)return;
+  lbIdx=i;updateLb();
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+}
+function moveLb(d){
+  const len=(curCar.images||[]).length;
+  if(!len)return;
+  lbIdx=(lbIdx+d+len)%len;updateLb();
+}
+function updateLb(){
+  const imgs=curCar.images||[];
+  document.getElementById('lbImg').src=imgs[lbIdx];
+  document.getElementById('lbCt').textContent=`${lbIdx+1} / ${imgs.length}`;
+  document.getElementById('lbDots').innerHTML=imgs.map((_,i)=>`<div class="lb-dot${i===lbIdx?' active':''}" onclick="lbIdx=${i};updateLb()"></div>`).join('');
+}
+document.getElementById('lb').addEventListener('click',function(e){if(e.target===this)closeLb();});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lb').classList.contains('open'))return;
+  if(e.key==='ArrowRight')moveLb(1);
+  if(e.key==='ArrowLeft')moveLb(-1);
+  if(e.key==='Escape')closeLb();
+});
+
+renderCards();
+</script>
+</body>
+</html>
